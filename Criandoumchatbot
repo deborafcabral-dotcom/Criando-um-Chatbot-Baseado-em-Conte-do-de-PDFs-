@@ -1,0 +1,24 @@
+A criação de um chatbot baseado em conteúdo de PDFs envolve a utilização da técnica de Geração Aumentada por Recuperação (RAG). Isso permite que o chatbot responda a perguntas usando as informações específicas contidas nos seus documentos, em vez de depender apenas de um conhecimento geral pré-treinado. 
+Aqui está um guia passo a passo do processo:
+1. Preparação e Extração de Dados
+O primeiro passo é extrair o texto dos seus PDFs para que a IA possa processá-lo. 
+Ferramentas/Bibliotecas: Use bibliotecas Python como o PyPDF2 ou PDFMiner.six para extrair o texto de forma programática. Para PDFs digitalizados (imagens), pode ser necessário usar ferramentas de Reconhecimento Óptico de Caracteres (OCR).
+Processamento: O texto extraído geralmente vem desformatado. É preciso limpá-lo e dividi-lo em pedaços (chunks) menores e coerentes para facilitar a recuperação de informações relevantes posteriormente. 
+2. Criação de Embeddings e Armazenamento Vetorial
+A IA não entende texto diretamente, mas sim representações numéricas (embeddings). 
+Embeddings: Use modelos de linguagem (como os da OpenAI, ou modelos de código aberto) para converter cada pedaço de texto em um vetor numérico (embedding). Esses vetores capturam o significado semântico do texto.
+Banco de Dados Vetorial (Vector Store): Armazene esses vetores em um banco de dados especializado (como Chroma, Weaviate, Milvus ou similares) que permite buscas rápidas por similaridade vetorial. Isso é crucial para o RAG. 
+3. Implementação do Fluxo RAG
+Quando um usuário faz uma pergunta, o fluxo RAG entra em ação:
+Consulta do Usuário: A pergunta do usuário também é convertida em um embedding.
+Recuperação (Retrieval): O sistema pesquisa no banco de dados vetorial os pedaços de texto do PDF mais semanticamente semelhantes à pergunta original.
+Geração Aumentada (Augmentation): Os trechos de texto relevantes recuperados são combinados com a pergunta original para formar um novo prompt (contexto).
+Geração de Resposta (Generation): Esse prompt contextualizado é enviado a um Grande Modelo de Linguagem (LLM), como o GPT-4, para gerar uma resposta precisa e fundamentada exclusivamente no conteúdo fornecido. 
+4. Ferramentas e Frameworks para Desenvolvimento
+Para simplificar esse processo complexo, você pode usar frameworks que integram as etapas acima:
+LangChain e LlamaIndex são frameworks populares em Python que fornecem abstrações e cadeias prontas para construir aplicações RAG de forma eficiente.
+OpenAI API (ou outras APIs de LLM) fornece o modelo de linguagem principal para gerar as respostas.
+Streamlit ou Gradio podem ser usados para criar uma interface de usuário simples para interagir com o chatbot. 
+5. Teste e Refinamento
+Teste: Teste o chatbot com uma variedade de perguntas para garantir que ele recupere as informações corretas e gere respostas precisas.
+Refinamento: Ajuste o tamanho dos chunks de texto, o modelo de embeddings e os parâmetros do LLM para otimizar a performance.
